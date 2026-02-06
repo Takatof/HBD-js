@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لعبة جواهر 🎂</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Tahoma;
+  background: #ffd6e8;
+  text-align: center;
+}
+
+#game {
+  position: relative;
+  width: 100%;
+  height: 300px;
+  background: #87ceeb;
+  overflow: hidden;
+}
+
+#player {
+  width: 30px;
+  height: 30px;
+  background: #ff1493;
+  position: absolute;
+  left: 20px;
+  bottom: 40px;
+}
+
+#ground {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 40px;
+  background: #654321;
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin: 15px;
+}
+
+.controls button {
+  font-size: 24px;
+  padding: 15px 25px;
+  border: none;
+  border-radius: 12px;
+  background: #ff69b4;
+  color: white;
+}
+</style>
+</head>
+
+<body>
+
+<h3>🎮 رحلة جواهر – 23 🎂</h3>
+
+<div id="game">
+  <div id="player"></div>
+  <div id="ground"></div>
+</div>
+
+<div class="controls">
+  <button id="left">⬅️</button>
+  <button id="jump">⬆️</button>
+  <button id="right">➡️</button>
+</div>
+
+<script>
+let player = document.getElementById("player");
+let x = 20;
+let y = 40;
+let vy = 0;
+let jumping = false;
+let moveLeft = false;
+let moveRight = false;
+
+document.getElementById("left").addEventListener("touchstart", ()=>moveLeft=true);
+document.getElementById("left").addEventListener("touchend", ()=>moveLeft=false);
+
+document.getElementById("right").addEventListener("touchstart", ()=>moveRight=true);
+document.getElementById("right").addEventListener("touchend", ()=>moveRight=false);
+
+document.getElementById("jump").addEventListener("touchstart", ()=>{
+  if(!jumping){
+    vy = 15;
+    jumping = true;
+  }
+});
+
+function loop(){
+  if(moveLeft) x -= 3;
+  if(moveRight) x += 3;
+
+  vy -= 1;
+  y += vy;
+
+  if(y <= 40){
+    y = 40;
+    vy = 0;
+    jumping = false;
+  }
+
+  player.style.left = x + "px";
+  player.style.bottom = y + "px";
+
+  requestAnimationFrame(loop);
+}
+
+loop();
+</script>
+
+</body>
+</html>
